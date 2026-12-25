@@ -2,11 +2,39 @@ import {createRoot} from 'react-dom/client'
 import {useState} from 'react'
 import './style.css'
 
+const stills = [
+  {
+    "src": "https://media.vogue.de/photos/691488ceb4acc1ca753fb85d/4%3A3/w_2664%2Ch_1998%2Cc_limit/252_PF_20240917_58953_R.jpg",
+    "link": "https://www.vogue.de/artikel/frankenstein-netflix-kostueme-designerin-kate-hawley-interview",
+    "source": "Vogue Germany",
+    "alt": "Elizabeth in a blue gown"
+  },
+  {
+    "src": "https://fr.web.img5.acsta.net/r_1280_720/pictures/21/11/15/11/17/4062902.jpg",
+    "link": "https://www.allocine.fr/personne/fichepersonne-859920/photos/detail/?cmediafile=21870984",
+    "source": "AlloCiné",
+    "alt": "Three boys in winter jackets on a snowy slope"
+  },
+  {
+    "src": "https://news.iu.edu/live/image/gid/2/width/600/height/600/crop/1/src_region/0%2C0%2C2048%2C1365/3925_6308f0d3836b7_oy3ikzecff_actual.jpg",
+    "link": "https://news.iu.edu/live/news/26740-binge-time-netflixs-self-made-showcases-indy-icon",
+    "source": "Indiana University",
+    "alt": "Octavia Spencer in period dress on a staircase"
+  },
+  {
+    "src": "https://hips.hearstapps.com/hmg-prod/images/screen-shot-2019-10-15-at-12-08-26-pm-1571155936.jpg?crop=0.934xw%3A1.00xh%3B0.0657xw%2C0&resize=1200%3A%2A",
+    "link": "https://www.menshealth.com/entertainment/a29474628/jason-momoa-blind-apple-tv-see/",
+    "source": "Men’s Health",
+    "alt": "Jason Momoa as Baba Voss in the forest"
+  }
+]
+
 const groups = [
   {name:'Screen', items:[
     ['Frankenstein','Feature film','2025'],
     ['8-Bit Christmas','Feature film','2021'],
-    ['Self Made: Inspired by the Life of Madam C.J. Walker','Limited series','2020']
+    ['Self Made: Inspired by the Life of Madam C.J. Walker','Limited series','2020'],
+    ['See','Apple TV+ series','2019–2022']
   ]},
   {name:'Fashion', items:[
     ['Western Canada Fashion Week','Emerging Designer winner','2015'],
@@ -53,8 +81,17 @@ function App(){
         <small>01 / Portfolio</small><h2>Selected work</h2>
         <div className="filters">{groups.map(({name},i)=>
           <button key={name} aria-pressed={index===i} onClick={()=>select(i)}>{name}</button>)}</div>
-        <div aria-live="polite">{groups[index].items.map(([title,type,year])=>
-          <article key={title}><div><small>{type}</small><h3>{title}</h3></div><span>{year}</span></article>)}
+        {index===0&&<p className="screen-note">These stills show the productions Janelle worked on. They don’t identify individual garments she made.</p>}
+        <div aria-live="polite" className={index===0?'screen-grid':''}>{groups[index].items.map(([title,type,year],i)=>
+          <article key={title}>
+            {index===0&&<figure>
+              <a href={stills[i].link} target="_blank" rel="noopener noreferrer">
+                <img src={stills[i].src} alt={stills[i].alt} loading="lazy" referrerPolicy="no-referrer"
+                  onError={e=>{e.currentTarget.style.display='none'}}/>
+                <figcaption>Production still · {stills[i].source} ↗</figcaption>
+              </a>
+            </figure>}
+            <div><small>{type}{year && ' · '+year}</small><h3>{title}</h3></div></article>)}
           {index===2&&<a className="cta" href="https://nscad.ca/wp-content/uploads/2026/03/NSCAD-Annual-Report-2025-final-spreads.pdf#page=12">Read NSCAD’s award announcement ↗</a>}
         </div>
       </section>
